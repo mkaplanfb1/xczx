@@ -65,6 +65,7 @@ public class MainActivity extends Activity {
     }
     private void applyRate() {
         if (supported.isEmpty()) { status.setText("Desteklenen mod bulunamadı; işlem yapılmadı."); return; }
+        if (supported.size() == 1) { status.setText("Cihaz yalnızca tek mod bildiriyor: " + String.format(Locale.US, "%.0f Hz", supported.get(0)) + ". Ayarlar değiştirilmedi."); return; }
         float selected = supported.get(Math.max(0, rates.getSelectedItemPosition()));
         String oldPeak = root("settings get system peak_refresh_rate");
         String oldMin = root("settings get system min_refresh_rate");
